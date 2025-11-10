@@ -1,0 +1,121 @@
+{
+  "feature_names": [
+    "male",
+    "female",
+    "age",
+    "urban_origin",
+    "rural_origin",
+    "homemaker",
+    "student",
+    "professional",
+    "merchant",
+    "agriculture_livestock",
+    "various_jobs",
+    "unemployed",
+    "hospitalization_days",
+    "body_temperature",
+    "fever",
+    "headache",
+    "dizziness",
+    "loss_of_appetite",
+    "weakness",
+    "myalgias",
+    "arthralgias",
+    "eye_pain",
+    "hemorrhages",
+    "vomiting",
+    "abdominal_pain",
+    "chills",
+    "hemoptysis",
+    "edema",
+    "jaundice",
+    "bruises",
+    "petechiae",
+    "rash",
+    "diarrhea",
+    "respiratory_difficulty",
+    "itching",
+    "hematocrit",
+    "hemoglobin",
+    "red_blood_cells",
+    "white_blood_cells",
+    "neutrophils",
+    "eosinophils",
+    "basophils",
+    "monocytes",
+    "lymphocytes",
+    "platelets",
+    "AST (SGOT)",
+    "ALT (SGPT)",
+    "ALP (alkaline_phosphatase)",
+    "total_bilirubin",
+    "direct_bilirubin",
+    "indirect_bilirubin",
+    "total_proteins",
+    "albumin",
+    "creatinine",
+    "urea"
+  ],
+  "classes": [
+    1,
+    2,
+    3
+  ],
+  "class_labels": {
+    "1": "Diagnóstico 1",
+    "2": "Diagnóstico 2",
+    "3": "Diagnóstico 3"
+  },
+  "logistic_regression": {
+    "accuracy": 0.9348,
+    "precision": 0.9359,
+    "recall": 0.9348,
+    "f1_score": 0.9347,
+    "confusion_matrix": [
+      [
+        13,
+        2,
+        0
+      ],
+      [
+        1,
+        14,
+        0
+      ],
+      [
+        0,
+        0,
+        16
+      ]
+    ]
+  },
+  "neural_network": {
+    "accuracy": 0.9565,
+    "precision": 0.9565,
+    "recall": 0.9565,
+    "f1_score": 0.9565,
+    "confusion_matrix": [
+      [
+        14,
+        1,
+        0
+      ],
+      [
+        1,
+        14,
+        0
+      ],
+      [
+        0,
+        0,
+        16
+      ]
+    ],
+    "best_params": {
+      "activation": "relu",
+      "alpha": 0.01,
+      "hidden_layer_sizes": "(10,)",
+      "solver": "lbfgs"
+    }
+  }
+}

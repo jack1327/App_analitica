@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DiagnoPredict - Sistema de Predicción Médica con IA</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.sheetjs.com/xlsx-latest/package/dist/xlsx.full.min.js"></script>
+</head>
+
+<body>
+    <!-- HERO HEADER -->
+    <header class="hero-header">
+        <nav class="nav-glass">
+            <div class="brand-logo">
+                <span class="logo-icon">🏥</span>
+                <span class="brand-name">DiagnoPredict</span>
+            </div>
+            <ul class="nav-links">
+                <li>
+                    <button class="tab-btn active" onclick="showTab('prediccion')">
+                        <span class="tab-icon">🔮</span>
+                        <span class="tab-label">Predicción</span>
+                        <span class="tab-underline"></span>
+                    </button>
+                </li>
+                <li>
+                    <button class="tab-btn" onclick="showTab('metricas')">
+                        <span class="tab-icon">📊</span>
+                        <span class="tab-label">Por lotes</span>
+                        <span class="tab-underline"></span>
+                    </button>
+                </li>
+            </ul>
+        </nav>
+
+        <div class="hero-content">
+            <h1 class="hero-title">
+                <span class="gradient-text">Diagnostica enfermedades con IA</span>
+            </h1>
+            <p class="hero-subtitle">
+                Detección precisa de Dengue, Malaria y Leptospirosis mediante Machine Learning
+            </p>
+            <div class="hero-badges">
+                <span class="badge">Predicción por lotes</span>
+                <span class="badge">Análisis en tiempo real</span>
+                <span class="badge">55+ características médicas</span>
+            </div>
+        </div>
+
+        <div class="hero-blur"></div>
+    </header>
+
+    <!-- CONTENEDOR PRINCIPAL -->
+    <main class="main-container">
+        <!-- VENTANA 1: PREDICCIÓN -->
+        <div id="prediccion" class="tab-panel active">
+            <!-- CARRUSEL EDUCATIVO -->
+            <section class="carousel-section">
+                <h2 class="gradient-text">📚 Información Educativa</h2>
+                <br>
+                <div class="carousel-wrapper">
+                    <div class="carousel-container">
+                        <img class="carousel-image active" src="dengue.jpg" alt="Dengue">
+                        <img class="carousel-image" src="malaria.jpg" alt="Malaria">
+                        <img class="carousel-image" src="leptospirosis.jpg" alt="Leptospirosis">
+                    </div>
+                    <button class="carousel-btn prev" onclick="prevCarousel()">❮</button>
+                    <button class="carousel-btn next" onclick="nextCarousel()">❯</button>
+                    <div class="carousel-dots">
+                        <span class="dot active" onclick="currentCarousel(0)"></span>
+                        <span class="dot" onclick="currentCarousel(1)"></span>
+                        <span class="dot" onclick="currentCarousel(2)"></span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- FORMULARIO -->
+            <section class="form-section">
+                <div class="glass-card form-card">
+                    <div class="section-header">
+                        <h2 class="section-title">📋 Datos del Paciente</h2>
+                        <p class="section-subtitle">Completa la información para realizar la predicción</p>
+                    </div>
+
+                    <!-- SELECTOR DE MODELO -->
+                    <div class="model-selector-box">
+                        <label class="model-label">Selecciona el Modelo de IA:</label>
+                        <div class="model-options">
+                            <label class="model-radio">
+                                <input type="radio" name="model" id="model-neural" value="neural" checked>
+                                <span class="radio-custom"></span>
+                                <span class="radio-label"><strong>Red Neuronal</strong><br><span
+                                        class="radio-desc">Opción recomendada</span></span>
+                            </label>
+                            <label class="model-radio">
+                                <input type="radio" name="model" id="model-logistic" value="logistic">
+                                <span class="radio-custom"></span>
+                                <span class="radio-label"><strong>Regresión Logística</strong><br><span
+                                        class="radio-desc">Funciones matemáticas</span></span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- DATOS DEMOGRÁFICOS -->
+                    <div class="form-group-wrapper">
+                        <h3 class="form-section-title">👤 Datos Demográficos</h3>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="male">Género</label>
+                                <select id="male" class="form-input">
+                                    <option value="0">Femenino</option>
+                                    <option value="1">Masculino</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="age">Edad (años)</label>
+                                <input type="number" id="age" class="form-input" min="0" max="120" value="25" required>
+                                <span class="error-message" id="age-error"
+                                    style="display:none; color:#ef4444; font-size:0.85rem; margin-top:0.3rem;">La edad
+                                    debe estar entre 0 y 120 años</span>
+                            </div>
+                            <div class="form-group">
+                                <label for="urban_origin">Origen</label>
+                                <select id="urban_origin" class="form-input">
+                                    <option value="0">Rural</option>
+                                    <option value="1">Urbano</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- OCUPACIÓN -->
+                    <div class="form-group-wrapper">
+                        <h3 class="form-section-title">💼 Ocupación</h3>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="student">¿Estudiante?</label>
+                                <select id="student" class="form-input">
+                                    <option value="0">No</option>
+                                    <option value="1">Sí</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="professional">¿Profesional?</label>
+                                <select id="professional" class="form-input">
+                                    <option value="0">No</option>
+                                    <option value="1">Sí</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="homemaker">¿Ama de casa?</label>
+                                <select id="homemaker" class="form-input">
+                                    <option value="0">No</option>
+                                    <option value="1">Sí</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="merchant">¿Comerciante?</label>
+                                <select id="merchant" class="form-input">
+                                    <option value="0">No</option>
+                                    <option value="1">Sí</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SÍNTOMAS -->
+                    <div class="form-group-wrapper">
+                        <h3 class="form-section-title">🤒 Síntomas Presentes</h3>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="fever">¿Fiebre?</label>
+                                <select id="fever" class="form-input">
+                                    <option value="0">No</option>
+                                    <option value="1">Sí</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="headache">¿Dolor de cabeza?</label>
+                                <select id="headache" class="form-input">
+                                    <option value="0">No</option>
+                                    <option value="1">Sí</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="vomiting">¿Vómito?</label>
+                                <select id="vomiting" class="form-input">
+                                    <option value="0">No</option>
+                                    <option value="1">Sí</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="jaundice">¿Ictericia?</label>
+                                <select id="jaundice" class="form-input">
+                                    <option value="0">No</option>
+                                    <option value="1">Sí</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group-wrapper">
+                        <h3 class="form-section-title">🏥 Signos Adicionales</h3>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="hospitalization_days">Días Hospitalización</label>
+                                <input type="number" id="hospitalization_days" class="form-input" min="0" value="3">
+                                <span class="error-message" id="hospitalization-error"
+                                    style="display:none; color:#ef4444; font-size:0.85rem; margin-top:0.3rem;">los días de
+                                    hospitalizacion deben ser mayores o iguales a 0</span>
+                            </div>
+                            <div class="form-group">
+                                <label for="body_temperature">Temperatura Corporal (°C)</label>
+                                <input type="number" step="0.1" id="body_temperature" class="form-input" min="20" max="50" value="37.8">
+                                <span class="error-message" id="temperature-error"
+                                    style="display:none; color:#ef4444; font-size:0.85rem; margin-top:0.3rem;">La temperatura debe estar
+                                    entre 20 y 50 grados</span>
+                            </div>
+                            <div class="form-group">
+                                <label for="dizziness">Mareos</label>
+                                <select id="dizziness" class="form-input">
+                                    <option value="0">No</option>
+                                    <option value="1">Sí</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="weakness">Debilidad</label>
+                                <select id="weakness" class="form-input">
+                                    <option value="0">No</option>
+                                    <option value="1">Sí</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="loss_of_appetite">Pérdida de apetito</label>
+                                <select id="loss_of_appetite" class="form-input">
+                                    <option value="0">No</option>
+                                    <option value="1">Sí</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="myalgias">Mialgias</label>
+                                <select id="myalgias" class="form-input">
+                                    <option value="0">No</option>
+                                    <option value="1">Sí</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="arthralgias">Artralgias</label>
+                                <select id="arthralgias" class="form-input">
+                                    <option value="0">No</option>
+                                    <option value="1">Sí</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="eye_pain">Dolor ocular</label>
+                                <select id="eye_pain" class="form-input">
+                                    <option value="0">No</option>
+                                    <option value="1">Sí</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="hemorrhages">Hemorragias</label>
+                                <select id="hemorrhages" class="form-input">
+                                    <option value="0">No</option>
+                                    <option value="1">Sí</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="abdominal_pain">Dolor abdominal</label>
+                                <select id="abdominal_pain" class="form-input">
+                                    <option value="0">No</option>
+                                    <option value="1">Sí</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="chills">Escalofríos</label>
+                                <select id="chills" class="form-input">
+                                    <option value="0">No</option>
+                                    <option value="1">Sí</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- VALORES DE LABORATORIO -->
+                    <div class="form-group-wrapper">
+                        <h3 class="form-section-title">🔬 Valores de Laboratorio</h3>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="hematocrit">Hematocrito (%)</label>
+                                <input type="number" id="hematocrit" class="form-input" step="0.1" min="0" max="100"
+                                    value="44.18">
+                                <span class="error-message" id="hematocrit-error"
+                                    style="display:none; color:#ef4444; font-size:0.85rem; margin-top:0.3rem;">El
+                                    hematocrito debe estar entre 0 y 100%</span>
+                            </div>
+                            <div class="form-group">
+                                <label for="hemoglobin">Hemoglobina (g/dL)</label>
+                                <input type="number" id="hemoglobin" class="form-input" step="0.1" value="11.10">
+                            </div>
+                            <div class="form-group">
+                                <label for="platelets">Plaquetas (miles)</label>
+                                <input type="number" id="platelets" class="form-input" value="24.84">
+                            </div>
+                            <div class="form-group">
+                                <label for="AST (SGOT)">AST (SGOT)</label>
+                                <input type="number" id="AST (SGOT)" class="form-input" value="163">
+                            </div>
+                            <div class="form-group">
+                                <label for="ALT (SGPT)">ALT (SGPT)</label>
+                                <input type="number" id="ALT (SGPT)" class="form-input" value="164">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group-wrapper">
+                        <h3 class="form-section-title">🧪 Laboratorio Avanzado</h3>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="red_blood_cells">Glóbulos Rojos (millones)</label>
+                                <input type="number" id="red_blood_cells" class="form-input" value="5.425">
+                            </div>
+                            <div class="form-group">
+                                <label for="white_blood_cells">Glóbulos Blancos (miles)</label>
+                                <input type="number" id="white_blood_cells" class="form-input" value="3.450">
+                            </div>
+                            <div class="form-group">
+                                <label for="neutrophils">Neutrófilos (%)</label>
+                                <input type="number" id="neutrophils" class="form-input" min="0" max="100" value="59">
+                                <span class="error-message" id="neutrophils-error"
+                                    style="display:none; color:#ef4444; font-size:0.85rem; margin-top:0.3rem;">Los
+                                    neutrófilos deben estar entre 0 y 100%</span>
+                            </div>
+                            <div class="form-group">
+                                <label for="eosinophils">Eosinófilos (%)</label>
+                                <input type="number" step="0.1" id="eosinophils" class="form-input" min="0" max="100"
+                                    value="1.49">
+                                <span class="error-message" id="eosinophils-error"
+                                    style="display:none; color:#ef4444; font-size:0.85rem; margin-top:0.3rem;">Los
+                                    eosinófilos deben estar entre 0 y 100%</span>
+                            </div>
+                            <div class="form-group">
+                                <label for="basophils">Basófilos (%)</label>
+                                <input type="number" step="0.1" id="basophils" class="form-input" min="0" max="100"
+                                    value="0">
+                                <span class="error-message" id="basophils-error"
+                                    style="display:none; color:#ef4444; font-size:0.85rem; margin-top:0.3rem;">Los
+                                    basófilos deben estar entre 0 y 100%</span>
+                            </div>
+                            <div class="form-group">
+                                <label for="monocytes">Monocitos (%)</label>
+                                <input type="number" id="monocytes" class="form-input" min="0" max="100" value="14.15">
+                                <span class="error-message" id="monocytes-error"
+                                    style="display:none; color:#ef4444; font-size:0.85rem; margin-top:0.3rem;">Los
+                                    monocitos deben estar entre 0 y 100%</span>
+                            </div>
+                            <div class="form-group">
+                                <label for="lymphocytes">Linfocitos (%)</label>
+                                <input type="number" id="lymphocytes" class="form-input" min="0" max="100" value="25">
+                                <span class="error-message" id="lymphocytes-error"
+                                    style="display:none; color:#ef4444; font-size:0.85rem; margin-top:0.3rem;">Los
+                                    linfocitos deben estar entre 0 y 100%</span>
+                            </div>
+                            <div class="form-group">
+                                <label for="ALP (alkaline_phosphatase)">ALP (Fosfatasa Alcalina)</label>
+                                <input type="number" id="ALP (alkaline_phosphatase)" class="form-input" value="85">
+                            </div>
+                            <div class="form-group">
+                                <label for="total_bilirubin">Bilirrubina Total</label>
+                                <input type="number" step="0.01" id="total_bilirubin" class="form-input" value="4.47">
+                            </div>
+                            <div class="form-group">
+                                <label for="direct_bilirubin">Bilirrubina Directa</label>
+                                <input type="number" step="0.01" id="direct_bilirubin" class="form-input" value="0.2">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- BOTÓN DE PREDICCIÓN -->
+                    <button class="btn-predict" onclick="realizarPrediccion()">
+                        <span class="btn-icon">⚡</span>
+                        <span class="btn-text">Generar Predicción</span>
+                        <span class="btn-glow"></span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- RESULTADO DE PREDICCIÓN -->
+            <section id="resultadoPrediccion" class="prediction-result hidden">
+                <div class="result-container">
+                    <div class="result-image-box">
+                        <img id="enfermedadImagen" class="result-image" src="" alt="Enfermedad">
+                    </div>
+                    <div class="result-info">
+                        <div class="result-header">
+                            <span class="result-model" id="modeloUsado"></span>
+                            <h2 class="result-diagnosis" id="diagnosticoPredicho"></h2>
+                        </div>
+                        <div id="probabilidades" class="probabilities-box"></div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- VENTANA 2: MÉTRICAS -->
+        <div id="metricas" class="tab-panel">
+            <!-- REGRESIÓN LOGÍSTICA -->
+            <!-- <section class="metrics-section">
+                <h2 class="gradient-text">🔵 Regresión Logística</h2>
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-icon">📊</div>
+                        <div class="metric-name">Exactitud</div>
+                        <div class="metric-value" id="lr-accuracy">-</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-icon">🎯</div>
+                        <div class="metric-name">Precisión</div>
+                        <div class="metric-value" id="lr-precision">-</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-icon">🔍</div>
+                        <div class="metric-name">Recall</div>
+                        <div class="metric-value" id="lr-recall">-</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-icon">⭐</div>
+                        <div class="metric-name">F1-Score</div>
+                        <div class="metric-value" id="lr-f1">-</div>
+                    </div>
+                </div>
+                <div class="confusion-matrix-box">
+                    <h3>Matriz de Confusión</h3>
+                    <div id="lr-confusion-matrix" class="confusion-matrix"></div>
+                </div>
+            </section> -->
+
+            <!-- RED NEURONAL -->
+            <!-- <section class="metrics-section">
+                <h2 class="gradient-text">🟢 Red Neuronal</h2>
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-icon">📊</div>
+                        <div class="metric-name">Exactitud</div>
+                        <div class="metric-value" id="nn-accuracy">-</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-icon">🎯</div>
+                        <div class="metric-name">Precisión</div>
+                        <div class="metric-value" id="nn-precision">-</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-icon">🔍</div>
+                        <div class="metric-name">Recall</div>
+                        <div class="metric-value" id="nn-recall">-</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-icon">⭐</div>
+                        <div class="metric-name">F1-Score</div>
+                        <div class="metric-value" id="nn-f1">-</div>
+                    </div>
+                </div>
+                <div class="confusion-matrix-box">
+                    <h3>Matriz de Confusión</h3>
+                    <div id="nn-confusion-matrix" class="confusion-matrix"></div>
+                </div>
+                <div class="hyperparams-box">
+                    <h3>⚙️ Hiperparámetros Óptimos</h3>
+                    <div id="nn-best-params" class="hyperparams-grid"></div>
+                </div>
+            </section> -->
+
+            <!-- COMPARACIÓN -->
+            <!-- <section class="comparison-section">
+                <h2 class="section-title">⚖️ Comparación de Modelos</h2>
+                <canvas id="comparisonChart" class="comparison-chart"></canvas>
+            </section> -->
+
+            <!-- PREDICCIONES POR LOTES -->
+            <br>
+            <section class="batch-prediction-section">
+                <h2 class="gradient-text">📁 Predicciones por Lotes</h2>
+                <br>
+                <div class="glass-card">
+                    <div class="section-header">
+                        <h3>Carga un archivo para realizar predicciones múltiples</h3>
+                        <p class="section-subtitle">Formatos soportados: .xlsx, .csv (debe incluir columna 'diagnosis'
+                            con valores reales)</p>
+                    </div>
+
+                    <!-- Selector de Modelo para Batch -->
+                    <div class="model-selector-box">
+                        <label class="model-label">Selecciona el Modelo para Predicciones por Lotes:</label>
+                        <div class="model-options">
+                            <label class="model-radio">
+                                <input type="radio" name="batch-model" id="batch-model-neural" value="neural" checked>
+                                <span class="radio-custom"></span>
+                                <span class="radio-label"><strong>Red Neuronal</strong><br><span
+                                        class="radio-desc"></span></span>
+                            </label>
+                            <label class="model-radio">
+                                <input type="radio" name="batch-model" id="batch-model-logistic" value="logistic">
+                                <span class="radio-custom"></span>
+                                <span class="radio-label"><strong>Regresión Logística</strong><br><span
+                                        class="radio-desc"></span></span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Subida de archivo -->
+                    <div class="file-upload-box">
+                        <input type="file" id="batchFileInput" accept=".xlsx,.csv" style="display: none;">
+                        <button class="btn-upload" onclick="document.getElementById('batchFileInput').click()">
+                            <span class="btn-icon">📂</span>
+                            <span class="btn-text">Seleccionar Archivo</span>
+                        </button>
+                        <div id="fileInfo" class="file-info hidden"></div>
+                    </div>
+
+                    <button class="btn-predict" onclick="processBatchPrediction()" id="btnProcessBatch"
+                        style="display: none;">
+                        <span class="btn-icon">⚡</span>
+                        <span class="btn-text">Procesar Predicciones por Lotes</span>
+                    </button>
+
+                    <!-- Resultados del Batch -->
+                    <div id="batchResults" class="batch-results hidden">
+                        <h3>📊 Resultados de Predicciones por Lotes</h3>
+
+                        <div class="batch-metrics-grid">
+                            <div class="metric-card">
+                                <div class="metric-icon">📊</div>
+                                <div class="metric-name">Exactitud</div>
+                                <div class="metric-value" id="batch-accuracy">-</div>
+                            </div>
+                            <div class="metric-card">
+                                <div class="metric-icon">🎯</div>
+                                <div class="metric-name">Precisión</div>
+                                <div class="metric-value" id="batch-precision">-</div>
+                            </div>
+                            <div class="metric-card">
+                                <div class="metric-icon">🔍</div>
+                                <div class="metric-name">Recall</div>
+                                <div class="metric-value" id="batch-recall">-</div>
+                            </div>
+                            <div class="metric-card">
+                                <div class="metric-icon">⭐</div>
+                                <div class="metric-name">F1-Score</div>
+                                <div class="metric-value" id="batch-f1">-</div>
+                            </div>
+                        </div>
+
+                        <div class="confusion-matrix-box">
+                            <h4>Matriz de Confusión</h4>
+                            <div id="batch-confusion-matrix" class="confusion-matrix"></div>
+                        </div>
+
+                        <div class="batch-details">
+                            <h4>Detalles del Procesamiento</h4>
+                            <p><strong>Total de registros:</strong> <span id="batch-total">-</span></p>
+                            <p><strong>Predicciones correctas:</strong> <span id="batch-correct">-</span></p>
+                            <p><strong>Predicciones incorrectas:</strong> <span id="batch-incorrect">-</span></p>
+                            <p><strong>Tiempo de procesamiento:</strong> <span id="batch-time">-</span></p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
